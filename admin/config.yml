@@ -1,0 +1,88 @@
+# admin/config.yml — Sveltia CMS configuration (Decap-compatible schema).
+# The manifest files under content/ are the site's rendering contract: a future
+# custom dashboard replaces this CMS by writing the same JSON (PLAN.md, docs/cms-research.md §8-9).
+
+backend:
+  name: github
+  repo: Zaki-1052/Naz_Website
+  branch: main
+  # TODO(zaki): replace with the deployed sveltia-cms-auth Cloudflare Worker URL
+  # (github.com/sveltia/sveltia-cms-auth — one-time ~15 min setup, see NAZ-GUIDE.md appendix).
+  base_url: https://TODO-sveltia-auth.workers.dev
+
+media_folder: photos
+public_folder: /photos
+
+media_libraries:
+  default:
+    config:
+      # Sveltia downsizes and re-encodes on upload, client-side, and strips EXIF.
+      # Spec per sveltiacms.app/en/docs/media (prose, verified 2026-07-19).
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2048
+          height: 2048
+        svg:
+          optimize: true
+
+collections:
+  - name: content
+    label: Site Content
+    files:
+      - name: art
+        label: Art Gallery
+        file: content/art.json
+        # TODO(verify in Phase-5 iPad test): per-file media_folder override so art uploads
+        # land in photos/art/ (Decap supports this at the files: level; Sveltia docs were
+        # inconclusive on 2026-07-19 — re-check sveltiacms.app/en/docs/collections/files).
+        # Worst case uploads land in photos/ (top-level media_folder) and still work.
+        media_folder: /photos/art
+        public_folder: /photos/art
+        fields:
+          - name: items
+            label: Artwork
+            widget: list
+            label_singular: Artwork piece
+            # TODO(verify in Phase-5 iPad test): drag-reorder UI on the list widget —
+            # docs text was self-contradictory on 2026-07-19. Array order is display
+            # order either way; this only affects editing ergonomics.
+            allow_reorder: true
+            summary: '{{fields.alt}}'
+            fields:
+              - { name: src, label: Image, widget: image }
+              - { name: alt, label: Alt text (describe the artwork), widget: string }
+              - { name: caption, label: Caption (optional), widget: string, required: false, default: '' }
+
+      - name: cakes
+        label: Cake Gallery
+        file: content/cakes.json
+        fields:
+          - name: items
+            label: Cakes
+            widget: list
+            label_singular: Cake photo
+            allow_reorder: true
+            summary: '{{fields.alt}}'
+            fields:
+              - { name: src, label: Image, widget: image }
+              - { name: alt, label: Alt text (describe the cake), widget: string }
+              - { name: caption, label: Caption (optional), widget: string, required: false, default: '' }
+
+      - name: posts
+        label: What's New Posts
+        file: content/posts.json
+        fields:
+          - name: items
+            label: Posts
+            widget: list
+            label_singular: Post
+            allow_reorder: true
+            summary: '{{fields.title}} — {{fields.date}}'
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: date, label: Date, widget: datetime, format: 'YYYY-MM-DD', time_format: false }
+              - { name: body, label: Body (blank line = new paragraph), widget: text }
+              - { name: image, label: Image (optional), widget: image, required: false }
+              - { name: imageAlt, label: Image description (optional), widget: string, required: false }

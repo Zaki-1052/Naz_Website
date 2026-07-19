@@ -1,0 +1,107 @@
+/* src/css/tokens.css — design tokens for All Things Snazzy…
+   Values formalize the live site's brand (see website-design/tokens/ and docs/design/design.md §3).
+   Breakpoint convention (custom properties can't hold media queries): mobile ≤768px, desktop ≥769px. */
+
+:root {
+  /* Brand core */
+  --snazzy-purple: #800080;
+  --snazzy-cream: #f7eac9;
+  --snazzy-lilac: #dcd0ff;
+  --snazzy-grey: #d3d3d3;
+  --snazzy-white: #ffffff;
+  --snazzy-black: #000000;
+  --snazzy-orange: #ffa500;
+
+  /* Purple scale */
+  --purple-900: #4d004d;
+  --purple-700: #660066;
+  --purple-500: #800080;
+  --purple-300: #b34db3;
+  --purple-100: #e9cfe9;
+
+  /* Cream scale */
+  --cream-deep: #efdca8;
+  --cream-100: #f7eac9;
+  --cream-050: #fbf4e2;
+
+  /* Semantic colors */
+  --bg-page: var(--cream-100);
+  --bg-header: var(--snazzy-white);
+  --bg-footer: var(--snazzy-lilac);
+  --bg-hero: var(--snazzy-grey);
+  --bg-newsprint: #fafafa;
+  --surface-card: var(--snazzy-white);
+  --surface-panel: var(--cream-050);
+  --text-heading: var(--snazzy-purple);
+  --text-body: var(--snazzy-purple);
+  --text-nav: var(--snazzy-black);
+  --text-muted: #6b6b6b;
+  --text-on-purple: var(--snazzy-white);
+  --link: var(--snazzy-purple);
+  --link-hover: var(--purple-700);
+  --nav-hover-bg: var(--snazzy-black);
+  --nav-hover-fg: var(--snazzy-white);
+
+  /* Typography — HelloKennedy/HelloAli were file-level aliases of Poppins; collapsed here. */
+  --font-display: 'HelloWordsmith', cursive;
+  --font-heading: 'Poppins', Arial, sans-serif;
+  --font-body: 'Poppins', Arial, sans-serif;
+  --font-ui: 'Montserrat', sans-serif;
+  --font-marker: 'HelloSixBoys', sans-serif;
+  --font-editorial: 'Times New Roman', Times, serif;
+
+  --fs-wordmark: 36px;
+  --fs-display: 48px;
+  --fs-title: 40px;
+  --fs-section: 36px;
+  --fs-subhead: 24px;
+  --fs-body: 24px;
+  --fs-body-sm: 20px;
+  --fs-ui: 16px;
+  --fs-fine: 14px;
+  --fs-caption: 12px;
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.2;
+  --lh-body: 1.3;
+  --lh-loose: 2;
+
+  --fw-normal: 400;
+  --fw-bold: 700;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+
+  --pad-header: 1rem;
+  --pad-container: 2rem;
+  --pad-footer: 2rem 0;
+  --gap-nav: 1rem;
+  --gap-grid: 15px;
+
+  --content-max: 1200px;
+
+  /* Borders, shadows, radii, motion */
+  --border-width: 3px;
+  --border-photo: 3px solid var(--snazzy-black);
+  --border-button: 2px solid var(--snazzy-purple);
+  --border-rule: 1px solid var(--snazzy-black);
+  --divider-purple: 6px;
+
+  --shadow-hard: 2px 2px 0 0 var(--snazzy-black);
+  --shadow-hard-lg: 4px 4px 0 0 var(--snazzy-black);
+  --shadow-menu: 0 2px 5px rgba(0, 0, 0, 0.3);
+
+  --radius-none: 0;
+  --radius-pill: 999px;
+
+  --transition-ui: background-color 0.3s;
+  --transition-lift: transform 0.15s ease, box-shadow 0.15s ease;
+  --ease-standard: ease;
+}

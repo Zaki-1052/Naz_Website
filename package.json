@@ -1,0 +1,13 @@
+{
+  "name": "all-things-snazzy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "optimize-images": "node scripts/optimize-images.mjs"
+  },
+  "devDependencies": {
+    "image-size": "^1.1.1",
+    "sharp": "^0.33.5"
+  }
+}

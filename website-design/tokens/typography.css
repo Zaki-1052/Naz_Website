@@ -1,0 +1,38 @@
+/* All Things Snazzy — Typography tokens
+   Effective type system as rendered by the live site:
+   - HelloWordsmith → hand-drawn display (wordmark, hero H1)
+   - HelloKennedy / HelloAli → Poppins (headings + body; source aliases both to Poppins)
+   - Montserrat → nav & UI labels
+   - HelloSixBoys → playful marker accent (crafts) */
+:root {
+  /* Families */
+  --font-display: 'HelloWordsmith', cursive;          /* the snazzy wordmark */
+  --font-heading: 'HelloKennedy', Arial, sans-serif;  /* = Poppins */
+  --font-body: 'HelloAli', Arial, sans-serif;         /* = Poppins */
+  --font-ui: 'Montserrat', sans-serif;                /* nav, buttons, labels */
+  --font-marker: 'HelloSixBoys', sans-serif;          /* crafts accent */
+  --font-script: 'Angelina', cursive;                 /* decorative script */
+  --font-editorial: 'Times New Roman', Times, serif;  /* Dubai newspaper feature */
+
+  /* Sizes — taken from source (px preserved, not snapped to a grid) */
+  --fs-wordmark: 36px;    /* header H1 */
+  --fs-display: 48px;     /* announcements / thanks headings */
+  --fs-title: 40px;       /* home .title */
+  --fs-section: 36px;     /* teacher/cake section titles */
+  --fs-subhead: 24px;     /* subheadings, lead paragraphs */
+  --fs-body: 24px;        /* .paragraph / .about-paragraph */
+  --fs-body-sm: 20px;     /* art captions */
+  --fs-ui: 16px;          /* nav links, small body */
+  --fs-caption: 12px;     /* image captions */
+  --fs-fine: 14px;        /* designer credit */
+
+  /* Line heights */
+  --lh-tight: 1.15;   /* @kind other */
+  --lh-snug: 1.2;     /* @kind other */
+  --lh-body: 1.3;     /* @kind other */
+  --lh-loose: 2;      /* @kind other */
+
+  /* Weights */
+  --fw-normal: 400;   /* @kind other */
+  --fw-bold: 700;     /* @kind other */
+}

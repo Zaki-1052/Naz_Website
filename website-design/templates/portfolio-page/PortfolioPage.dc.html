@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Portfolio Page" description="An All Things Snazzy portfolio page — site header, framed-photo hero, gallery wall, and lilac footer." -->
+<helmet>
+<script src="./ds-base.js"></script>
+<style>
+  html,body{margin:0}
+  body{background:#f7eac9;min-height:100vh;font-family:'HelloAli',Arial,sans-serif}
+  a{color:#800080}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;min-height:100vh">
+  <x-import component-from-global-scope="AllThingsSnazzyDesignSystem_3a7536.NavBar" active-href="cakes.html" hint-size="100%,84px"></x-import>
+
+  <section style="flex-grow:1">
+    <div style="display:flex;flex-wrap:wrap;gap:2rem;align-items:center;background:#d3d3d3;padding:2rem">
+      <div style="flex:0.5 1 300px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 1rem">
+        <h2 style="font-family:'HelloKennedy',Arial,sans-serif;font-size:40px;color:#800080;line-height:2;font-weight:700;margin:0 0 .3em">Naz Alibhai</h2>
+        <p style="font-family:'HelloKennedy',Arial,sans-serif;font-size:22px;color:#800080;line-height:1.2;margin:0">Children's-book author, cake artist, and teacher — sharing all things snazzy from sunny California.</p>
+      </div>
+      <div style="flex:1 1 320px;display:flex;justify-content:center">
+        <x-import component-from-global-scope="AllThingsSnazzyDesignSystem_3a7536.FramedPhoto" src="../../photos/naz_profile_pic.jpg" alt="Naz Alibhai" max-width="78%" hint-size="320px,320px"></x-import>
+      </div>
+    </div>
+
+    <div style="padding:1.5rem 1rem 2.5rem">
+      <x-import component-from-global-scope="AllThingsSnazzyDesignSystem_3a7536.SectionTitle" hint-size="100%,50px">Some of My Cakes</x-import>
+      <div style="margin-top:1.25rem">
+        <x-import component-from-global-scope="AllThingsSnazzyDesignSystem_3a7536.GalleryGrid" columns="3" hint-size="100%,420px">
+          <x-import component-from-global-scope="AllThingsSnazzyDesignSystem_3a7536.FramedPhoto" src="../../photos/cake1.jpg" alt="Cake" hint-size="100%,160px"></x-import>
+          <x-import component-from-global-scope="AllThingsSnazzyDesignSystem_3a7536.FramedPhoto" src="../../photos/cake2.jpg" alt="Cake" hint-size="100%,160px"></x-import>
+          <x-import component-from-global-scope="AllThingsSnazzyDesignSystem_3a7536.FramedPhoto" src="../../photos/cake5.jpg" alt="Cake" hint-size="100%,160px"></x-import>
+          <x-import component-from-global-scope="AllThingsSnazzyDesignSystem_3a7536.FramedPhoto" src="../../photos/cake10.jpg" alt="Cake" hint-size="100%,160px"></x-import>
+          <x-import component-from-global-scope="AllThingsSnazzyDesignSystem_3a7536.FramedPhoto" src="../../photos/cake13.jpg" alt="Cake" hint-size="100%,160px"></x-import>
+          <x-import component-from-global-scope="AllThingsSnazzyDesignSystem_3a7536.FramedPhoto" src="../../photos/cake18.jpg" alt="Cake" hint-size="100%,160px"></x-import>
+        </x-import>
+      </div>
+    </div>
+  </section>
+
+  <x-import component-from-global-scope="AllThingsSnazzyDesignSystem_3a7536.SiteFooter" copyright="© 2012–2026 Naz Alibhai. All rights reserved." hint-size="100%,120px"></x-import>
+</div>
+</x-dc>
+</body>
+</html>

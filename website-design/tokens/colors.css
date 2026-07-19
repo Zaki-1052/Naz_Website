@@ -1,0 +1,50 @@
+/* All Things Snazzy — Color tokens
+   Palette lifted verbatim from the source portfolio (styles.css).
+   The named CSS color `purple` = #800080 is the brand's single dominant hue. */
+:root {
+  /* ---- Brand core ---- */
+  --snazzy-purple: #800080;      /* brand purple — text, headings, links, accents */
+  --snazzy-cream: #f7eac9;       /* primary page background (warm buttery cream) */
+  --snazzy-lilac: #dcd0ff;       /* footer / soft accent panel */
+  --snazzy-grey: #d3d3d3;        /* home hero panel background */
+  --snazzy-white: #ffffff;       /* header bar, form fields, card fills */
+  --snazzy-black: #000000;       /* borders, hard shadows, nav labels */
+  --snazzy-orange: #ffa500;      /* editorial accent (Dubai "Food" masthead) */
+
+  /* ---- Purple tints/shades (oklch-harmonized around #800080) ---- */
+  --purple-900: #4d004d;
+  --purple-700: #660066;
+  --purple-500: #800080;         /* = --snazzy-purple */
+  --purple-300: #b34db3;
+  --purple-100: #e9cfe9;
+
+  /* ---- Cream tints/shades ---- */
+  --cream-deep: #efdca8;         /* slightly deeper cream for layering */
+  --cream-100: #f7eac9;
+  --cream-050: #fbf4e2;
+
+  /* ---- Semantic aliases ---- */
+  --bg-page: var(--snazzy-cream);
+  --bg-header: var(--snazzy-white);
+  --bg-footer: var(--snazzy-lilac);
+  --bg-hero: var(--snazzy-grey);
+  --surface-card: var(--snazzy-white);
+  --surface-panel: var(--cream-050);
+
+  --text-heading: var(--snazzy-purple);
+  --text-body: var(--snazzy-purple);
+  --text-nav: var(--snazzy-black);
+  --text-muted: #6b6b6b;
+  --text-on-purple: var(--snazzy-white);
+  --text-copyright: var(--snazzy-black);
+
+  --border-hard: var(--snazzy-black);
+  --accent-editorial: var(--snazzy-orange);
+
+  /* nav hover invert */
+  --nav-hover-bg: var(--snazzy-black);
+  --nav-hover-fg: var(--snazzy-white);
+
+  --link: var(--snazzy-purple);
+  --link-hover: var(--purple-700);
+}

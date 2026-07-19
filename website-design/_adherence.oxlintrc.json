@@ -1,0 +1,347 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/forms/**",
+              "components/layout/**",
+              "components/media/**",
+              "components/navigation/**",
+              "ui_kits/website/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:HelloWordsmith|HelloSixBoys|Poppins|HelloKennedy|HelloAli|Angelina|Montserrat))/i]",
+        "message": "Font not provided by the design system. Available: HelloWordsmith, HelloSixBoys, Poppins, HelloKennedy, HelloAli, Angelina, Montserrat."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|variant|size|as|href|onClick|disabled|type|style|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: children, variant, size, as, href, onClick, disabled, type, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:outline|solid)$/]",
+        "message": "<Button> variant must be one of 'outline' | 'solid'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
+        "message": "<Button> size must be one of 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='as'] > Literal[value!=/^(?:button|a)$/]",
+        "message": "<Button> as must be one of 'button' | 'a'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='type'] > Literal[value!=/^(?:button|submit|reset)$/]",
+        "message": "<Button> type must be one of 'button' | 'submit' | 'reset'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FramedPhoto'] > JSXAttribute > JSXIdentifier[name!=/^(?:src|alt|caption|width|maxWidth|shadow|block|style|imgStyle|key|ref|className|style|children)$/]",
+        "message": "<FramedPhoto> doesn't accept that prop. Declared props: src, alt, caption, width, maxWidth, shadow, block, style, imgStyle."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FramedPhoto'] > JSXAttribute[name.name='shadow'] > Literal[value!=/^(?:md|lg)$/]",
+        "message": "<FramedPhoto> shadow must be one of 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GalleryGrid'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|columns|gap|maxWidth|style|key|ref|className|style|children)$/]",
+        "message": "<GalleryGrid> doesn't accept that prop. Declared props: children, columns, gap, maxWidth, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MediaCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|subtitles|src|alt|captions|imageWidth|style|key|ref|className|style|children)$/]",
+        "message": "<MediaCard> doesn't accept that prop. Declared props: title, subtitles, src, alt, captions, imageWidth, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NavLinkItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|href|key|ref|className|style|children)$/]",
+        "message": "<NavLinkItem> doesn't accept that prop. Declared props: label, href."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PurpleDivider'] > JSXAttribute > JSXIdentifier[name!=/^(?:thickness|style|key|ref|className|style|children)$/]",
+        "message": "<PurpleDivider> doesn't accept that prop. Declared props: thickness, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SectionTitle'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|level|align|as|style|key|ref|className|style|children)$/]",
+        "message": "<SectionTitle> doesn't accept that prop. Declared props: children, level, align, as, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SectionTitle'] > JSXAttribute[name.name='level'] > Literal[value!=/^(?:display|section|sub)$/]",
+        "message": "<SectionTitle> level must be one of 'display' | 'section' | 'sub'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SectionTitle'] > JSXAttribute[name.name='align'] > Literal[value!=/^(?:left|center|right)$/]",
+        "message": "<SectionTitle> align must be one of 'left' | 'center' | 'right'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SectionTitle'] > JSXAttribute[name.name='as'] > Literal[value!=/^(?:h1|h2|h3)$/]",
+        "message": "<SectionTitle> as must be one of 'h1' | 'h2' | 'h3'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FooterLogo'] > JSXAttribute > JSXIdentifier[name!=/^(?:src|alt|href|key|ref|className|style|children)$/]",
+        "message": "<FooterLogo> doesn't accept that prop. Declared props: src, alt, href."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SocialItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:src|href|label|key|ref|className|style|children)$/]",
+        "message": "<SocialItem> doesn't accept that prop. Declared props: src, href, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextField'] > JSXAttribute > JSXIdentifier[name!=/^(?:as|multiline|rows|placeholder|value|defaultValue|onChange|name|typeAttr|required|disabled|style|key|ref|className|style|children)$/]",
+        "message": "<TextField> doesn't accept that prop. Declared props: as, multiline, rows, placeholder, value, defaultValue, onChange, name, typeAttr, required, disabled, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextField'] > JSXAttribute[name.name='as'] > Literal[value!=/^(?:input|textarea)$/]",
+        "message": "<TextField> as must be one of 'input' | 'textarea'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Button": {
+        "replaces": []
+      },
+      "FramedPhoto": {
+        "replaces": []
+      },
+      "GalleryGrid": {
+        "replaces": []
+      },
+      "MediaCard": {
+        "replaces": []
+      },
+      "NavLinkItem": {
+        "replaces": []
+      },
+      "PurpleDivider": {
+        "replaces": []
+      },
+      "SectionTitle": {
+        "replaces": []
+      },
+      "FooterLogo": {
+        "replaces": []
+      },
+      "SocialItem": {
+        "replaces": []
+      },
+      "TextField": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--accent-editorial",
+      "--bg-footer",
+      "--bg-header",
+      "--bg-hero",
+      "--bg-page",
+      "--border-button",
+      "--border-hard",
+      "--border-photo",
+      "--border-rule",
+      "--border-width",
+      "--cake-max",
+      "--content-max",
+      "--cream-050",
+      "--cream-100",
+      "--cream-deep",
+      "--divider-purple",
+      "--ease-standard",
+      "--font-body",
+      "--font-display",
+      "--font-editorial",
+      "--font-heading",
+      "--font-marker",
+      "--font-script",
+      "--font-ui",
+      "--fs-body",
+      "--fs-body-sm",
+      "--fs-caption",
+      "--fs-display",
+      "--fs-fine",
+      "--fs-section",
+      "--fs-subhead",
+      "--fs-title",
+      "--fs-ui",
+      "--fs-wordmark",
+      "--fw-bold",
+      "--fw-normal",
+      "--gap-grid",
+      "--gap-nav",
+      "--lh-body",
+      "--lh-loose",
+      "--lh-snug",
+      "--lh-tight",
+      "--link",
+      "--link-hover",
+      "--nav-hover-bg",
+      "--nav-hover-fg",
+      "--pad-container",
+      "--pad-footer",
+      "--pad-header",
+      "--purple-100",
+      "--purple-300",
+      "--purple-500",
+      "--purple-700",
+      "--purple-900",
+      "--radius-none",
+      "--radius-pill",
+      "--shadow-hard",
+      "--shadow-hard-lg",
+      "--shadow-menu",
+      "--snazzy-black",
+      "--snazzy-cream",
+      "--snazzy-grey",
+      "--snazzy-lilac",
+      "--snazzy-orange",
+      "--snazzy-purple",
+      "--snazzy-white",
+      "--space-0",
+      "--space-1",
+      "--space-2",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-8",
+      "--surface-card",
+      "--surface-panel",
+      "--text-body",
+      "--text-col",
+      "--text-copyright",
+      "--text-heading",
+      "--text-muted",
+      "--text-nav",
+      "--text-on-purple",
+      "--transition-ui"
+    ],
+    "tokenKinds": {
+      "--snazzy-purple": "color",
+      "--snazzy-cream": "color",
+      "--snazzy-lilac": "color",
+      "--snazzy-grey": "color",
+      "--snazzy-white": "color",
+      "--snazzy-black": "color",
+      "--snazzy-orange": "color",
+      "--purple-900": "color",
+      "--purple-700": "color",
+      "--purple-500": "color",
+      "--purple-300": "color",
+      "--purple-100": "color",
+      "--cream-deep": "color",
+      "--cream-100": "color",
+      "--cream-050": "color",
+      "--bg-page": "color",
+      "--bg-header": "color",
+      "--bg-footer": "color",
+      "--bg-hero": "color",
+      "--surface-card": "color",
+      "--surface-panel": "color",
+      "--text-heading": "font",
+      "--text-body": "font",
+      "--text-nav": "font",
+      "--text-muted": "font",
+      "--text-on-purple": "font",
+      "--text-copyright": "font",
+      "--border-hard": "color",
+      "--accent-editorial": "color",
+      "--nav-hover-bg": "color",
+      "--nav-hover-fg": "color",
+      "--link": "color",
+      "--link-hover": "color",
+      "--font-display": "font",
+      "--font-heading": "font",
+      "--font-body": "font",
+      "--font-ui": "font",
+      "--font-marker": "font",
+      "--font-script": "font",
+      "--font-editorial": "font",
+      "--fs-wordmark": "spacing",
+      "--fs-display": "spacing",
+      "--fs-title": "spacing",
+      "--fs-section": "spacing",
+      "--fs-subhead": "spacing",
+      "--fs-body": "spacing",
+      "--fs-body-sm": "spacing",
+      "--fs-ui": "spacing",
+      "--fs-caption": "spacing",
+      "--fs-fine": "spacing",
+      "--lh-tight": "other",
+      "--lh-snug": "other",
+      "--lh-body": "other",
+      "--lh-loose": "other",
+      "--fw-normal": "other",
+      "--fw-bold": "other",
+      "--space-0": "spacing",
+      "--space-1": "spacing",
+      "--space-2": "spacing",
+      "--space-3": "spacing",
+      "--space-4": "spacing",
+      "--space-5": "spacing",
+      "--space-6": "spacing",
+      "--space-8": "spacing",
+      "--pad-header": "spacing",
+      "--pad-container": "spacing",
+      "--pad-footer": "spacing",
+      "--gap-nav": "spacing",
+      "--gap-grid": "spacing",
+      "--content-max": "spacing",
+      "--text-col": "font",
+      "--cake-max": "spacing",
+      "--border-width": "spacing",
+      "--border-photo": "color",
+      "--border-button": "color",
+      "--border-rule": "color",
+      "--divider-purple": "spacing",
+      "--shadow-hard": "shadow",
+      "--shadow-hard-lg": "shadow",
+      "--shadow-menu": "shadow",
+      "--radius-none": "radius",
+      "--radius-pill": "radius",
+      "--transition-ui": "other",
+      "--ease-standard": "other"
+    },
+    "fontFamilies": [
+      "Angelina",
+      "HelloAli",
+      "HelloKennedy",
+      "HelloSixBoys",
+      "HelloWordsmith",
+      "Montserrat",
+      "Poppins"
+    ]
+  }
+}

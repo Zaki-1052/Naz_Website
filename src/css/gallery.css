@@ -1,0 +1,156 @@
+/* src/css/gallery.css — manifest-driven gallery grid + lightbox (index and cakes pages).
+   Tiles are borderless by design; the brand's 3px-frame device is reserved for portraits. */
+
+.gallery-section {
+  padding: var(--space-4) var(--space-3) var(--space-6);
+}
+
+.gallery {
+  display: flex;
+  gap: var(--gap-grid);
+  max-width: var(--content-max);
+  margin: var(--space-4) auto 0;
+}
+
+.gallery-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-grid);
+}
+
+.gallery-tile {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0;
+  cursor: zoom-in;
+  transition: var(--transition-lift);
+}
+
+.gallery-tile img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gallery-tile:hover,
+.gallery-tile:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hard);
+}
+
+.gallery-tile:focus-visible {
+  outline: 2px solid var(--snazzy-purple);
+  outline-offset: 2px;
+}
+
+.gallery-status,
+.gallery-noscript {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  color: var(--text-body);
+  text-align: center;
+  padding: var(--space-5) 0;
+}
+
+/* ---------- Lightbox ---------- */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(26, 0, 26, 0.94);
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-figure {
+  margin: 0;
+  max-width: 90vw;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lightbox-img {
+  max-width: 90vw;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  display: block;
+}
+
+.lightbox-caption {
+  font-family: var(--font-body);
+  font-size: var(--fs-fine);
+  color: var(--snazzy-white);
+  text-align: center;
+  min-height: 1em;
+}
+
+.lightbox-btn {
+  position: absolute;
+  border: 0;
+  background: none;
+  color: var(--snazzy-white);
+  font-family: var(--font-ui);
+  font-size: 2rem;
+  line-height: 1;
+  padding: var(--space-3);
+  cursor: pointer;
+  transition: var(--transition-ui);
+}
+
+.lightbox-btn:hover,
+.lightbox-btn:focus-visible {
+  color: var(--purple-300);
+}
+
+.lightbox-btn:focus-visible {
+  outline: 2px solid var(--purple-300);
+  outline-offset: 2px;
+}
+
+.lightbox-close {
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+.lightbox-prev {
+  left: var(--space-1);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-next {
+  right: var(--space-1);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 768px) {
+  .lightbox-prev,
+  .lightbox-next {
+    top: auto;
+    bottom: var(--space-2);
+    transform: none;
+  }
+
+  .lightbox-prev {
+    left: var(--space-4);
+  }
+
+  .lightbox-next {
+    right: var(--space-4);
+  }
+}

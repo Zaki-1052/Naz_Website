@@ -1,0 +1,26 @@
+/* All Things Snazzy — Effects: borders, the signature hard shadow, radii, motion
+   The single most recognizable brand device is the framed image:
+   `border: 3px solid black; box-shadow: 2px 2px 0 0 black;` — a flat, offset,
+   scrapbook/sticker drop with NO blur. Reused across every photo on the site. */
+:root {
+  /* Borders */
+  --border-width: 3px;
+  --border-photo: 3px solid var(--snazzy-black);
+  --border-button: 2px solid var(--snazzy-purple);
+  --border-rule: 1px solid var(--snazzy-black);   /* editorial hairlines */
+  --divider-purple: 6px;                          /* .purple-line thickness */
+
+  /* The signature hard offset shadow (no blur) */
+  --shadow-hard: 2px 2px 0 0 var(--snazzy-black);
+  --shadow-hard-lg: 4px 4px 0 0 var(--snazzy-black);
+  --shadow-menu: 0 2px 5px rgba(0, 0, 0, 0.3);    /* mobile nav dropdown */
+
+  /* Radii — the brand is almost entirely square-cornered.
+     Photos, cards and buttons keep hard corners; only pills use radius. */
+  --radius-none: 0;
+  --radius-pill: 999px;
+
+  /* Motion — restrained; a single background-color transition on nav/buttons */
+  --transition-ui: background-color 0.3s;   /* @kind other */
+  --ease-standard: ease;                    /* @kind other */
+}

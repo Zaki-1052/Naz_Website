@@ -1,0 +1,24 @@
+/* All Things Snazzy — Spacing & layout tokens
+   Rhythm distilled from the source (rem/px used verbatim). */
+:root {
+  --space-0: 0;
+  --space-1: 0.5rem;   /* form field padding */
+  --space-2: 0.75rem;
+  --space-3: 1rem;     /* header padding, container base */
+  --space-4: 1.5rem;   /* row gaps */
+  --space-5: 2rem;     /* section / container padding */
+  --space-6: 3rem;     /* title bottom margin */
+  --space-8: 4rem;
+
+  /* Component-scale spacing */
+  --pad-header: 1rem;
+  --pad-container: 2rem;
+  --pad-footer: 2rem 0;
+  --gap-nav: 1rem;         /* nav li margin-left */
+  --gap-grid: 15px;        /* masonry gutter */
+
+  /* Layout widths */
+  --content-max: 1200px;   /* cakes/gallery container */
+  --text-col: 80%;         /* about/mentor text column */
+  --cake-max: 220px;       /* masonry item cap */
+}

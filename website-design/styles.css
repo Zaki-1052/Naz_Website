@@ -1,0 +1,13 @@
+/* All Things Snazzy — Design System entry point.
+   Consumers link THIS one file. It is a manifest of @import lines only.
+   Everything reachable from here (tokens + @font-face) ships to consumers. */
+
+/* Webfonts (declares HelloWordsmith, HelloSixBoys, Poppins, HelloKennedy, HelloAli, Angelina) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import './tokens/fonts.css';
+
+/* Design tokens */
+@import './tokens/colors.css';
+@import './tokens/typography.css';
+@import './tokens/spacing.css';
+@import './tokens/effects.css';

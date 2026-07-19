@@ -1,0 +1,61 @@
+/* All Things Snazzy — @font-face declarations
+   Faithful to the source portfolio: the site declares custom family names but
+   maps two of them (HelloKennedy, HelloAli) to Poppins-Regular.ttf. That aliasing
+   is preserved here so recreations render exactly as the live site does.
+   Real HelloKennedy.ttf / HelloAli.ttf ship in /fonts but are NOT wired up by the
+   source CSS — documented in README under "Font substitutions". */
+
+/* Hand-drawn display face — the "All Things Snazzy…" wordmark & big headings */
+@font-face {
+  font-family: 'HelloWordsmith';
+  src: url('../fonts/HelloWordsmith.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Playful marker face — used on the Teacher "crafts" section */
+@font-face {
+  font-family: 'HelloSixBoys';
+  src: url('../fonts/HelloSixBoys.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Poppins — the real workhorse behind headings & body copy */
+@font-face {
+  font-family: 'Poppins';
+  src: url('../fonts/Poppins-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* HelloKennedy — brand alias that resolves to Poppins (source behavior) */
+@font-face {
+  font-family: 'HelloKennedy';
+  src: url('../fonts/Poppins-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* HelloAli — brand alias that resolves to Poppins (source behavior) */
+@font-face {
+  font-family: 'HelloAli';
+  src: url('../fonts/Poppins-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Angelina — decorative script (loaded via Google Fonts link on source pages;
+   the local angelina.TTF is the fallback binary) */
+@font-face {
+  font-family: 'Angelina';
+  src: url('../fonts/angelina.TTF') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}

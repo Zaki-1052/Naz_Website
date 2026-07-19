@@ -1,0 +1,69 @@
+<!-- @dsCard group="Website" viewport="1200x780" name="All Things Snazzy — website" subtitle="Interactive recreation: home, about, cakes, teacher, contact" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Things Snazzy — Website UI Kit</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  html,body{margin:0}
+  body{background:var(--bg-page);min-height:100vh;display:flex;flex-direction:column}
+  a{color:var(--link)}a:hover{color:var(--link-hover)}
+  #root{display:flex;flex-direction:column;min-height:100vh}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="HomeScreen.jsx"></script>
+<script type="text/babel" src="AboutScreen.jsx"></script>
+<script type="text/babel" src="CakesScreen.jsx"></script>
+<script type="text/babel" src="TeacherScreen.jsx"></script>
+<script type="text/babel" src="ContactScreen.jsx"></script>
+<script type="text/babel">
+const { NavBar, SiteFooter } = window.AllThingsSnazzyDesignSystem_3a7536;
+
+const PAGES = {
+  'index.html': { screen: () => <HomeScreen /> },
+  'about.html': { screen: () => <AboutScreen /> },
+  'cakes.html': { screen: () => <CakesScreen /> },
+  'teacher.html': { screen: () => <TeacherScreen /> },
+  'art.html': { screen: () => <CakesScreen /> },
+  'announcements.html': { screen: () => <AboutScreen /> },
+  'contact.html': { screen: () => <ContactScreen /> },
+};
+
+function App() {
+  const [page, setPage] = React.useState('index.html');
+  // Intercept nav clicks so the whole kit is a single-page click-through.
+  const onNav = (e) => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    const href = a.getAttribute('href');
+    if (href && PAGES[href]) { e.preventDefault(); setPage(href); window.scrollTo(0, 0); }
+  };
+  const Screen = (PAGES[page] || PAGES['index.html']).screen;
+  const logos = [
+    { src: '../../photos/logo1.jpg', href: 'https://www.scbwi.org/' },
+    { src: '../../photos/logo3.jpg', href: 'https://www.storytelleracademy.com/' },
+    { src: '../../photos/logo2.jpg', href: 'https://www.12x12challenge.com/' },
+  ];
+  return (
+    <React.Fragment>
+      <div onClickCapture={onNav}><NavBar activeHref={page} /></div>
+      <main style={{ flexGrow: 1 }}><Screen /></main>
+      <SiteFooter
+        logos={page === 'about.html' ? logos : []}
+        copyright={page === 'cakes.html' ? '© 2012–2026 Naz Alibhai. All rights reserved.' : undefined}
+      />
+    </React.Fragment>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
